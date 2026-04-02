@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>OSINT Dashboard</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+
+    /* FOND ANIMÉ */
+    background: linear-gradient(-45deg, #0d1117, #1f2937, #111827, #0f172a);
+    background-size: 400% 400%;
+    animation: gradient 10s ease infinite;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    margin-top: 100px;
+}
+
+input {
+    padding: 12px;
+    width: 300px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    background: #22c55e;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+.results {
+    margin-top: 30px;
+}
+
+a {
+    color: #4ade80;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🔍 OSINT Dashboard</h1>
+    <p>Recherche sur des données publiques</p>
+
+    <input type="text" id="query" placeholder="Pseudo, email, etc">
+    <br>
+
+    <button onclick="search()">Recherche automatique</button>
+    <button onclick="advanced()">Recherche avancée</button>
+
+    <div class="results" id="results"></div>
+</div>
+
+<script>
+function search() {
+    let q = document.getElementById("query").value.trim();
+
+    if (!q) {
+        alert("Entre une valeur !");
+        return;
+    }
+
+    let url = "https://www.google.com/search?q=" + encodeURIComponent(q);
+
+    // Ouvre UNE recherche (pas bloquée)
+    window.open(url, "_blank");
+
+    document.getElementById("results").innerHTML = `
+        <p>Recherche lancée :</p>
+        <a href="${url}" target="_blank">🔎 Voir sur Google</a>
+    `;
+}
+
+function advanced() {
+    let q = document.getElementById("query").value.trim();
+
+    if (!q) {
+        alert("Entre une valeur !");
+        return;
+    }
+
+    let encoded = encodeURIComponent(q);
+
+    document.getElementById("results").innerHTML = `
+        <h3>Résultats avancés</h3>
+
+        <p><b>🌐 Moteurs de recherche :</b></p>
+        <a href="https://www.google.com/search?q=${encoded}" target="_blank">Google</a><br>
+        <a href="https://www.bing.com/search?q=${encoded}" target="_blank">Bing</a><br>
+        <a href="https://duckduckgo.com/?q=${encoded}" target="_blank">DuckDuckGo</a><br>
+
+        <p><b>💻 Plateformes :</b></p>
+        <a href="https://github.com/search?q=${encoded}" target="_blank">GitHub</a><br>
+        <a href="https://www.reddit.com/search/?q=${encoded}" target="_blank">Reddit</a><br>
+        <a href="https://www.youtube.com/results?search_query=${encoded}" target="_blank">YouTube</a><br>
+
+        <p><b>👤 Recherche pseudo :</b></p>
+        <a href="https://www.instagram.com/${q}" target="_blank">Instagram</a><br>
+
+        <p><b>🛠️ Outils OSINT :</b></p>
+        <a href="https://whatsmyname.app/" target="_blank">WhatsMyName</a><br>
+        <a href="https://haveibeenpwned.com/" target="_blank">HaveIBeenPwned</a><br>
+    `;
+}
+</script>
+
+</body>
+</html>
